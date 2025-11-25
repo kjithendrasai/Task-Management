@@ -1,0 +1,72 @@
+{% extends "core/base.html" %}
+{% block content %}
+{% load static %}
+
+<div class="task-container">
+  <!-- Add / Search / Summary (always visible) -->
+  <a href="{% url 'tasks_crate' %}" class="add-task">➕ Add Task</a>
+
+  <form class="search-form" method="GET">
+    <input type="text" name="q" value="{{ request.GET.q }}">
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="task-summary">
+    <div>✅ Completed Tasks: <span>{{ complete_count }}</span></div>
+    <div>⏳ Pending Tasks: <span>{{ pending_count }}</span></div>
+  </div>
+
+  {# If there are tasks, show the table; otherwise show friendly empty state #}
+  {% if taskmatch %}
+  <div class="card" role="table">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:60%;">Task</th>
+          <th style="width:20%;">View</th>
+          <th style="width:20%;">Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in taskmatch %}
+        <tr>
+          <td>{{ task.title }}</td>
+          <td><a href="{% url 'detail' task.id %}">View</a></td>
+          <td><a href="{% url 'delete' task.id %}">Delete</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state" role="status" aria-live="polite">
+    <h3>No tasks found</h3>
+    <p>It looks like you have no tasks yet. You can add a new task or try a different search.</p>
+    <div class="empty-cta">
+      <a href="{% url 'tasks_crate' %}" class="btn-primary">➕ Add Task</a>
+    </div>
+  </div>
+
+  {% endif %}
+</div>
+<!-- Floating Chatbot Button -->
+<div id="chatbot-btn">
+    🤖
+</div>
+
+<!-- Chat Popup -->
+<div id="chat-popup">
+    <div class="chat-header">
+        <strong>Task.AI Assistant</strong>
+        <span id="close-chat">×</span>
+    </div>
+    <div class="chat-body" id="chat-body">
+        <div class="bot-msg">Hello! Ask me anything about your tasks 😊</div>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="chat-text" placeholder="Type your question...">
+        <button id="send-btn">Send</button>
+    </div>
+</div>
+
+{% endblock %}

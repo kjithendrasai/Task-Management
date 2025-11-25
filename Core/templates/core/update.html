@@ -1,0 +1,152 @@
+{% extends "core/base.html" %}
+{% block content %}
+{% load static %}
+
+<!-- 
+<h1> Task:{{ task }}</h1>
+
+<form  method="POST">
+    {% csrf_token %}
+    <ul>
+        <h2>Add discription</h2>
+        <li>{{ form.description }}</li>
+        <h5> Put complete if you completed </h5>
+        <li>
+            {{ form.complete }}
+        </li>
+        <!-- <li>
+            {{ form.created }}
+        </li> -->
+    <!-- </ul>
+
+    <input type="submit" value="submit">
+</form> --> 
+
+
+
+
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background-color: #f8f9fa;
+  }
+
+  .update-container {
+    max-width: 600px;
+    margin: 60px auto;
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 22px;
+    color: #007bff;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    font-size: 18px;
+    color: #333;
+    text-align: left;
+    margin-bottom: 10px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  textarea {
+    width: 100%;
+    height: 120px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    resize: vertical;
+    margin-bottom: 20px;
+  }
+
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+    width: 100%;
+    text-align: left;
+  }
+
+  input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+  }
+
+  .checkbox-group label {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+  }
+
+  input[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  input[type="submit"]:hover {
+    background-color: #0056b3;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<div class="update-container">
+  <h1>Task: {{ task }}</h1>
+
+  <form method="POST">
+    {% csrf_token %}
+    
+    <h2>Add Description</h2>
+    {{ form.description }}
+
+    <div class="checkbox-group">
+      {{ form.complete }}
+      <label for="id_complete">Mark as Completed</label>
+    </div>
+
+    <input type="submit" value="Submit">
+  </form>
+
+</div>
+
+{% endblock %}

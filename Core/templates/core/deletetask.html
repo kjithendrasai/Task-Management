@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h1> Are you sure want to  Delete Task  </h1>
+<form action="" method="POST">
+    {% csrf_token %}
+    
+    {{ form.as_p }}
+    
+    <input type="hidden">
+   <input type="submit" value="delete">
+</form>
+{% endblock %}

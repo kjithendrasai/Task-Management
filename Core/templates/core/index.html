@@ -1,0 +1,94 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Crud operation {% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f5f7fa;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .ai-box {
+        background: #e9f5ff;
+        padding: 15px;
+        border-left: 5px solid #007bff;
+        border-radius: 6px;
+        margin-bottom: 25px;
+        font-size: 16px;
+        line-height: 1.5;
+        color: #222;
+    }
+
+    h3 {
+        color: #444;
+        margin-bottom: 8px;
+        font-size: 22px;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 6px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    ul li {
+        background: #f3f3f3;
+        padding: 10px 15px;
+        margin: 8px 0;
+        border-radius: 6px;
+        font-size: 16px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        transition: 0.2s;
+    }
+
+    ul li:hover {
+        background: #e4e4e4;
+        transform: translateX(3px);
+    }
+</style>
+
+<div class="container">
+
+    <h2>AI Task Analysis Result</h2>
+
+    <div class="ai-box">
+        {{ AI }}
+    </div>
+
+    <h3>Your Tasks</h3>
+    <ul>
+        {% for t in tasks %}
+            <li>{{ t.title }}</li>
+        {% empty %}
+            <li>No tasks added.</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+
+
+
+{% endblock %}
